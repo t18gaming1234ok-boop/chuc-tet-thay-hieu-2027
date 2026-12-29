@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chúc Tết Thầy Hiếu — Xuân Đinh Mùi 2027</title>
+  <meta name="description" content="Thiệp chúc Tết 3D tương tác Xuân Đinh Mùi 2027 kính gửi Thầy Hiếu — Nhạc xuân, giọng đọc lời chúc 2027, pháo hoa 3D, lì xì may mắn và thả đèn hoa đăng." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/index-ChmNLoOc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CnOQyvk_.css">
+</head>
+<body>
+  <!-- WebGL fallback poster -->
+  <div id="webgl-fallback" aria-hidden="true"></div>
+
+  <!-- Fixed 3D WebGL2 Canvas -->
+  <div id="viewport" aria-label="Không gian sân đình chúc Tết 3D Xuân Đinh Mùi 2027"></div>
+
+  <!-- Subtle golden cursor follower on desktop fine pointers -->
+  <div id="gold-cursor" aria-hidden="true"></div>
+
+  <!-- Khai Xuân Entry Overlay (unlocks audio + voice-over smoothly) -->
+  <div id="entry-overlay" role="dialog" aria-modal="true" aria-labelledby="entry-title">
+    <div class="entry-card">
+      <div class="entry-seal">
+        <img src="./images/tet-dinh-mui-2027-emblem.jpg" alt="Biểu tượng Kim Dương Đinh Mùi 2027" />
+      </div>
+      <p class="entry-eyebrow">XUÂN ĐINH MÙI · 2027</p>
+      <h1 class="entry-title" id="entry-title">Kính Chúc Thầy Hiếu</h1>
+      <p class="entry-desc">
+        Một không gian 3D tương tác mừng năm mới 2027 dành riêng tặng Thầy — kèm nhạc xuân hòa tấu, giọng đọc lời chúc Tết, pháo hoa vàng và phong bao lì xì may mắn.
+      </p>
+      <div class="entry-actions">
+        <button id="btn-enter-sound" class="btn-action btn-primary" type="button" data-magnetic="0.16">
+          Khai Xuân · Bật Nhạc &amp; Lời Chúc
+        </button>
+        <button id="btn-enter-silent" class="btn-action" type="button">
+          Vào Không Gian 3D
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Top Navigation Bar -->
+  <header id="topbar">
+    <a class="brand-mark" href="#ch-khai-xuan" id="brand-home">
+      <span class="brand-dot">
+        <img src="./images/tet-dinh-mui-2027-emblem.jpg" alt="" />
+      </span>
+      <span class="brand-text">
+        <span class="brand-title">Xuân Đinh Mùi</span>
+        <span class="brand-sub">KÍNH CHÚC THẦY HIẾU · 2027</span>
+      </span>
+    </a>
+
+    <div class="nav-controls">
+      <div class="mood-pills" role="group" aria-label="Ánh sáng sân đình" id="mood-pills"></div>
+      <button id="btn-fireworks-top" class="chip-btn chip-tool" type="button" title="Mở màn bắn pháo hoa (F)">Pháo Hoa</button>
+      <button id="btn-lantern-top" class="chip-btn chip-tool" type="button" title="Mở màn thả hoa đăng">Hoa Đăng</button>
+      <button id="btn-orbit-toggle" class="chip-btn chip-tool" type="button" title="Phím tắt O">Xoay Tự Do</button>
+      <button id="btn-hd-toggle" class="chip-btn chip-tool" type="button" title="Chuyển độ nét 200% Retina">200% HD</button>
+    </div>
+  </header>
+
+  <!-- Vertical Chapter Rail -->
+  <nav id="sw-rail" aria-label="Các chương hành trình xuân"></nav>
+
+  <!-- Scroll Cue -->
+  <div id="scroll-cue" aria-hidden="true">CUỘN ĐỂ KHÁM PHÁ ↓</div>
+
+  <!-- Audio & Voice-Over Mini-Dock -->
+  <div id="audio-dock">
+    <div id="subtitle-ribbon" role="status" aria-live="polite"></div>
+    <div class="dock-bar">
+      <div class="eq-bars" id="eq-bars" aria-hidden="true">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </div>
+      <div class="dock-meta">
+        <span class="dock-track" id="dock-track-title">Một Năm Mới Bình An</span>
+        <span class="dock-status" id="dock-status-label">Sẵn sàng</span>
+      </div>
+      <button id="btn-bgm-toggle" class="chip-btn chip-tool" type="button" aria-label="Phát hoặc tạm dừng nhạc nền">Nhạc</button>
+      <button id="btn-track-next" class="chip-btn chip-tool" type="button" aria-label="Đổi bài nhạc xuân">Đổi Bài</button>
+      <button id="btn-vo-toggle" class="chip-btn chip-tool" type="button" aria-label="Nghe giọng đọc chúc Tết 2027">Lời Chúc 2027</button>
+      <button id="btn-mute-toggle" class="chip-btn chip-tool" type="button" aria-label="Bật hoặc tắt tiếng">Tiếng</button>
+    </div>
+  </div>
+
+  <!-- Free Orbit Return Banner -->
+  <div id="orbit-banner">
+    <span>Đang ở chế độ Xoay 3D tự do — kéo chuột để ngắm sân đình</span>
+    <button id="btn-orbit-exit" class="chip-btn is-active" type="button">Quay Lại Hành Trình</button>
+  </div>
+
+  <!-- Scrollable Semantic Chapter World -->
+  <main id="scroll-world">
+    <!-- Chapter 01: Hero -->
+    <section class="sw-chapter sw-hero" id="ch-khai-xuan" data-chapter="0">
+      <div class="sw-hero-inner">
+        <span class="sw-hero-eyebrow" data-hero-item>XUÂN ĐINH MÙI · 2027</span>
+        <h1 class="sw-hero-title" data-hero-words>Kính Chúc Thầy Hiếu Một Năm Mới An Khang</h1>
+        <p class="sw-hero-lead" data-hero-item>
+          Giữa không gian sân đình sơn mài ánh vàng rực rỡ, đèn hoa đăng trôi nhẹ bên hồ sen và sắc mai đào khoe thắm, xin kính gửi tới Thầy trọn vẹn lời tri ân và chúc phúc đầu xuân 2027.
+        </p>
+        <div class="sw-hero-actions">
+          <button id="btn-hero-explore" class="btn-action btn-primary" type="button" data-magnetic="0.16">
+            Khám Phá Hành Trình
+          </button>
+          <button id="btn-hero-voice" class="btn-action btn-gold" type="button" data-magnetic="0.16">
+            Nghe Lời Chúc 2027
+          </button>
+          <button id="btn-hero-orbit" class="btn-action" type="button">
+            Xoay 3D Tự Do
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 02: Thầy Hiếu Portrait & Tribute -->
+    <section class="sw-chapter align-br" id="ch-tri-an-thay" data-chapter="1">
+      <article class="sw-card">
+        <p class="card-eyebrow">CHƯƠNG 02 · TẤM LÒNG TRI ÂN</p>
+        <h2 class="card-title">Người Thắp Sáng Ngọn Lửa Tri Thức</h2>
+        <p class="card-body">
+          Một năm qua, sự tận tâm, điềm tĩnh và nguồn cảm hứng của Thầy đã dẫn lối cho chúng em qua từng bài học và thử thách. Bước sang năm Đinh Mùi 2027, kính chúc Thầy luôn vững vàng tâm thế, dồi dào sức khỏe và ngập tràn niềm vui.
+        </p>
+        <div class="portrait-feature">
+          <div class="portrait-frame" data-tilt-card>
+            <img src="./images/thay-hieu.jpg" alt="Chân dung Thầy Hiếu bên hồ xanh núi biếc" />
+          </div>
+          <div class="portrait-caption">
+            <strong>Thầy Hiếu kính mến</strong>
+            Chúc Thầy một mùa xuân bình an, rạng rỡ nụ cười và mãi là người truyền lửa đáng kính của bao thế hệ học trò.
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Chapter 03: Calligraphy Scroll -->
+    <section class="sw-chapter align-bl" id="ch-thu-phap-xuan" data-chapter="2">
+      <article class="sw-card">
+        <p class="card-eyebrow">CHƯƠNG 03 · BỨC CUỐN SƠN MÀI</p>
+        <h2 class="card-title">Tâm An Trí Sáng, Vạn Sự Hanh Thông</h2>
+        <p class="card-body">
+          Bức cuốn đỏ son dát vàng treo nơi gian trái gửi gắm ba chữ <strong>Phúc — Lộc — Thọ</strong> bền lâu. Kính chúc Thầy một năm mới gặt hái thật nhiều thành tựu rực rỡ trong giảng dạy và nghiên cứu, từng dự định đều khai hoa kết trái.
+        </p>
+        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button id="btn-ch3-voice" class="btn-action btn-gold" type="button">Nghe Lời Chúc Tết</button>
+          <button id="btn-ch3-next" class="btn-action" type="button">Tiếp Tục →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Chapter 04: Đinh Mùi 2027 & Vivid Art Gallery -->
+    <section class="sw-chapter align-tl" id="ch-dinh-mui-2027" data-chapter="3">
+      <article class="sw-card wide">
+        <p class="card-eyebrow">CHƯƠNG 04 · BỘ SƯU TẦM TẾT</p>
+        <h2 class="card-title">Biểu Tượng Đinh Mùi &amp; Sắc Xuân Việt</h2>
+        <p class="card-body">
+          Năm Đinh Mùi tượng trưng cho sự ôn hòa, bền bỉ và sáng tạo không ngừng. Nhấn vào từng tác phẩm bên dưới để phóng to chiêm ngưỡng.
+        </p>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </article>
+    </section>
+
+    <!-- Chapter 05: Interactive Lì Xì 2027 -->
+    <section class="sw-chapter align-top-compact" id="ch-li-xi-2027" data-chapter="4">
+      <article class="sw-card compact">
+        <p class="card-eyebrow">CHƯƠNG 05 · KHAI LỘC ĐẦU XUÂN</p>
+        <h2 class="card-title">Bốn Phong Bao Lì Xì May Mắn Dành Tặng Thầy</h2>
+        <p class="card-body">
+          Chạm trực tiếp vào phong bao 3D lơ lửng trên cầu hoặc chọn một lá lộc bên dưới để mở lời chúc và đón cơn mưa pháo hoa vàng.
+        </p>
+        <div class="lixi-row" id="lixi-row"></div>
+      </article>
+    </section>
+
+    <!-- Chapter 06: Wish Lantern Finale -->
+    <section class="sw-chapter sw-finale" id="ch-hoa-dang" data-chapter="5">
+      <article class="sw-card finale-wide">
+        <p class="card-eyebrow">CHƯƠNG 06 · ƯỚC NGUYỆN GIAO THỪA</p>
+        <h2 class="card-title">Gửi Lời Chúc &amp; Thả Đèn Hoa Đăng Lên Hồ</h2>
+        <p class="card-body">
+          Viết lời chúc của bạn gửi tới Thầy Hiếu rồi nhấn thả đèn — một đóa hoa đăng phát sáng sẽ hạ xuống mặt hồ 3D kèm pháo hoa chào xuân Đinh Mùi 2027.
+        </p>
+        <form class="wish-form" id="wish-form">
+          <input
+            type="text"
+            id="wish-input"
+            class="wish-input"
+            maxlength="140"
+            placeholder="Nhập lời chúc Tết 2027 gửi Thầy Hiếu..."
+            aria-label="Lời chúc Tết 2027 gửi Thầy Hiếu"
+          />
+          <button type="submit" class="btn-action btn-primary">Thả Hoa Đăng</button>
+          <button type="button" id="btn-finale-fireworks" class="btn-action btn-gold">Bắn Pháo Hoa</button>
+        </form>
+        <div class="wish-list" id="wish-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Xuân Đinh Mùi 2027</strong> — Thiết kế thiệp chúc Tết 3D tương tác kính tặng <strong>Thầy Hiếu</strong> · Chúc Thầy một năm mới An Khang Thịnh Vượng, Vạn Sự Như Ý.
+  </footer>
+
+  <!-- Lì Xì Opened Modal -->
+  <div id="lixi-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lixi-modal-title">
+    <div class="lixi-modal">
+      <div class="lixi-modal-seal" id="lixi-modal-kanji">TRÍ</div>
+      <h3 id="lixi-modal-title">Trí Tuệ Rạng Ngời</h3>
+      <p class="lixi-couplet" id="lixi-modal-couplet"></p>
+      <p class="lixi-wish" id="lixi-modal-wish"></p>
+      <div class="lixi-badge" id="lixi-modal-lucky"></div>
+      <div>
+        <button id="lixi-modal-close" class="btn-action btn-gold" type="button">Nhận Lộc &amp; Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Gallery Lightbox Modal -->
+  <div id="lightbox-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Xem ảnh lớn">
+    <div class="lightbox-frame">
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lightbox-title"></strong>
+          <span id="lightbox-caption"></span>
+        </div>
+        <button id="lightbox-close" class="btn-action" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Full-Screen Fireworks Stage -->
+  <section id="stage-fireworks" class="effect-stage" aria-hidden="true" aria-label="Màn hiệu ứng bắn pháo hoa Xuân Đinh Mùi 2027">
+    <canvas id="canvas-fireworks"></canvas>
+    <div class="stage-hud-top">
+      <div class="stage-title-pill">
+        <span class="stage-eyebrow">XUÂN ĐINH MÙI · 2027</span>
+        <strong>Đêm Pháo Hoa Mừng Năm Mới</strong>
+      </div>
+      <div class="stage-meta-pill" id="fw-stage-count">0 quả pháo hoa</div>
+    </div>
+    <div class="stage-center-motto">
+      <span>Chúc Mừng Năm Mới · Kính Chúc Thầy Hiếu An Khang Thịnh Vượng</span>
+    </div>
+    <div class="stage-hud-bottom">
+      <span class="stage-hint">Chạm vào bầu trời để bắn pháo hoa tại vị trí bất kỳ</span>
+      <div class="stage-actions">
+        <button id="btn-fw-salvo" class="btn-action btn-primary" type="button">Bắn Loạt Lớn (5 Quả)</button>
+        <button id="btn-fw-close" class="btn-action btn-gold" type="button">Đóng Màn Pháo Hoa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Full-Screen Moonlit Lotus Lantern Stage -->
+  <section id="stage-lantern" class="effect-stage" aria-hidden="true" aria-label="Màn hiệu ứng thả đèn hoa đăng ước nguyện">
+    <canvas id="canvas-lantern"></canvas>
+    <div class="stage-hud-top">
+      <div class="stage-title-pill">
+        <span class="stage-eyebrow">ĐÊM HOA ĐĂNG · 2027</span>
+        <strong>Thả Đèn Ước Nguyện Gửi Thầy Hiếu</strong>
+      </div>
+      <div class="stage-meta-pill">Chạm mặt nước để tạo gợn sóng</div>
+    </div>
+    <div class="stage-quote-wrap">
+      <p id="lantern-stage-quote" class="stage-quote">“Kính chúc Thầy Hiếu năm mới Đinh Mùi 2027 an khang thịnh vượng, vạn sự như ý!”</p>
+    </div>
+    <div class="stage-hud-bottom">
+      <form id="lantern-stage-form" class="stage-lantern-form">
+        <input
+          type="text"
+          id="lantern-stage-input"
+          class="wish-input"
+          maxlength="140"
+          placeholder="Viết thêm lời chúc để thả đèn hoa đăng mới..."
+          aria-label="Lời chúc thả thêm đèn hoa đăng"
+        />
+        <button type="submit" class="btn-action btn-primary">Thả Thêm Đèn</button>
+      </form>
+      <button id="btn-lantern-close" class="btn-action btn-gold" type="button">Quay Về Đình Xuân</button>
+    </div>
+  </section>
+
+</body>
+</html>
